@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nuestro Reencuentro | 2026</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;1,400&family=Plus+Jakarta+Sans:wght@300;400;600&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- Fondo estrellado interactivo -->
+    <canvas id="starfield"></canvas>
+
+    <!-- Audio oculto (la pista activa se carga desde la lista) -->
+    <audio id="bg-music" preload="metadata"></audio>
+
+    <!-- Reproductor Flotante y Biblioteca (Esquina superior derecha) -->
+    <div id="music-widget" class="music-widget hidden">
+        <button id="music-toggle" class="music-btn" aria-label="Abrir lista de canciones">
+            <div class="equalizer" id="equalizer">
+                <span></span><span></span><span></span>
+            </div>
+            <span id="current-song-label">2 MUCH</span>
+            <span class="chevron" id="chevron">▾</span>
+        </button>
+
+        <!-- Lista desplegable de 6 canciones -->
+        <div id="playlist-dropdown" class="playlist-dropdown hidden">
+            <div class="playlist-header">
+                <span>Elige nuestra banda sonora</span>
+                <button id="play-pause-btn" class="mini-control-btn">Pausar</button>
+            </div>
+            <ul id="song-list" class="song-list">
+                <li class="song-item active" data-src="assets/龍宮城 2 MUCH -Music Video-.mp3" data-song="2 MUCH">
+                    <span class="song-index">01</span>
+                    <div class="song-info">
+                        <strong>2 MUCH</strong>
+                    </div>
+                    <span class="playing-badge">♪</span>
+                </li>
+                <li class="song-item" data-src="assets/fire { ryugujo live }.mp3" data-song="Fire">
+                    <span class="song-index">02</span>
+                    <div class="song-info">
+                        <strong>Fire</strong>
+                    </div>
+                    <span class="playing-badge">♪</span>
+                </li>
+                <li class="song-item" data-src="assets/Higher Wire 팀의 ‘Higher Wire’ ❤️_🔥 [MAKEMATE1] KBS 240717 방송.mp3"
+                    data-song="Higher Wire">
+                    <span class="song-index">03</span>
+                    <div class="song-info">
+                        <strong>Higher Wire</strong>
+                    </div>
+                    <span class="playing-badge">♪</span>
+                </li>
+                <li class="song-item" data-src="assets/J Balvin - Ella Me Cautivo (Official Video HD).mp3"
+                    data-song="Ella Me Cautivo">
+                    <span class="song-index">04</span>
+                    <div class="song-info">
+                        <strong>Ella Me Cautivo</strong>
+                    </div>
+                    <span class="playing-badge">♪</span>
+                </li>
+                <li class="song-item" data-src="assets/Twenty One Pilots - Formidable (Lyric Video).mp3"
+                    data-song="Formidable">
+                    <span class="song-index">05</span>
+                    <div class="song-info">
+                        <strong>Formidable</strong>
+                    </div>
+                    <span class="playing-badge">♪</span>
+                </li>
+                <li class="song-item" data-src="assets/Daft Punk - Something About Us (Official Video).mp3"
+                    data-song="Something About Us">
+                    <span class="song-index">06</span>
+                    <div class="song-info">
+                        <strong>Something About Us</strong>
+                    </div>
+                    <span class="playing-badge">♪</span>
+                </li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- Botón flotante de música -->
+    <button id="music-toggle" class="music-btn hidden" aria-label="Controlar música">
+        <div class="equalizer" id="equalizer">
+            <span></span><span></span><span></span>
+        </div>
+        <span id="music-text">Pausar</span>
+    </button>
+
+    <!-- Pantalla de bienvenida (Desbloquea el audio) -->
+    <section id="welcome-screen" class="welcome-overlay">
+        <div class="welcome-content">
+            <p class="subtitle">Para Sophia Vásquez</p>
+            <h1>Algunas estrellas solo necesitan tiempo para volver a brillar</h1>
+            <p class="hint">Sube el volumen y haz clic para comenzar. </p>
+            <button id="start-btn" class="glow-btn">Esto es para ti.</button>
+        </div>
+    </section>
+
+    <!-- Contenido Principal -->
+    <main id="main-content" class="hidden">
+
+        <!-- Acto 1: El inicio -->
+        <section class="story-section reveal">
+            <div class="glass-card">
+                <span class="chapter"></span>
+                <h2>Dos caminos que ya se conocían</h2>
+                <p>Hubo un tiempo en el que hablar contigo era mi parte favorita del día. Aunque malas acciones nos
+                    hayan separado por un tiempo, y el silencio se hizo presente, nunca dejaste de ser alguien
+                    importante para mí y nunca te fuiste de mi mente.
+                </p>
+            </div>
+        </section>
+
+        <!-- Línea conectora animada -->
+        <div class="constellation-line">
+            <div class="star-node"></div>
+        </div>
+
+        <!-- Acto 2: El Reencuentro -->
+        <section class="story-section reveal">
+            <div class="glass-card highlight-card">
+                <span class="chapter">El Reencuentro</span>
+                <h2>2026: El año en que volvimos a coincidir</h2>
+                <p>De todo lo que pasó este año, volver a hablar contigo fue, sin duda, mi mejor regalo. Sentir que el
+                    tiempo no borró nuestra conexión solo me confirmó lo mucho que te quiero.</p>
+            </div>
+        </section>
+
+        <!-- Acto 3: Galería Polaroid Interactiva -->
+        <section class="gallery-section reveal">
+            <h2>Reencuentros de nuestro año</h2>
+            <p class="instruction">(Toca o pasa el cursor sobre cada foto para leer cositas)</p>
+
+            <div class="polaroid-grid">
+                <!-- Tarjeta 1 -->
+                <div class="polaroid-card" onclick="this.classList.toggle('flipped')">
+                    <div class="polaroid-inner">
+                        <div class="polaroid-front">
+                            <img src="assets/historia.jpeg" alt="Recuerdo 1">
+                            <p class="caption">Atardecer</p>
+                        </div>
+                        <div class="polaroid-back">
+                            <h3>Que bonita foto.</h3>
+                            <p>Pese a que la historia por lo visto termina tragicamente, se que es una peli muy bonita.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tarjeta 2 -->
+                <div class="polaroid-card" onclick="this.classList.toggle('flipped')">
+                    <div class="polaroid-inner">
+                        <div class="polaroid-front">
+                            <img src="assets/foto.jpeg" alt="Recuerdo 2">
+                            <p class="caption">Historia</p>
+                        </div>
+                        <div class="polaroid-back">
+                            <h3>Historia.</h3>
+                            <p>Le tome sc porque me hizo muy feliz y por el recuerdo tmb.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tarjeta 3 -->
+                <div class="polaroid-card" onclick="this.classList.toggle('flipped')">
+                    <div class="polaroid-inner">
+                        <div class="polaroid-front">
+                            <img src="assets/lentes.jpeg" alt="Recuerdo 3">
+                            <p class="caption">Lentes</p>
+                        </div>
+                        <div class="polaroid-back">
+                            <h3>Presciosos lentes ta cargas.</h3>
+                            <p>Fue de caundo me contaste que te habias cambiado de lentes.</p>
+
+                        </div>
+                    </div>
+                </div>
+                <div class="polaroid-card" onclick="this.classList.toggle('flipped')">
+                    <div class="polaroid-inner">
+                        <div class="polaroid-front">
+                            <img src="assets/catafixia.jpeg" width="300" height="300" alt="Recuerdo 4">
+                            <p class="caption">Catafixia de un hijo</p>
+                        </div>
+                        <div class="polaroid-back">
+                            <h3>Gachapon.</h3>
+                            <p>Yo queria el osito, pero el conejo es más tu y me gustas tu asi que ese esta perfecto.
+                            </p>
+
+                        </div>
+                    </div>
+                </div>
+                <div class="polaroid-card" onclick="this.classList.toggle('flipped')">
+                    <div class="polaroid-inner">
+                        <div class="polaroid-front">
+                            <img src="assets/sophies-chiquita.jpeg" alt="Recuerdo 5">
+                            <p class="caption">Sophie chiquita</p>
+                        </div>
+                        <div class="polaroid-back">
+                            <h3>Bonitaaaa.</h3>
+                            <p>Perdon por guardar esta foto pero era pera esto jiji. Yo tambien te enseñe una foto mia
+                                eh.
+                            </p>
+
+                        </div>
+                    </div>
+                </div>
+                <div class="polaroid-card" onclick="this.classList.toggle('flipped')">
+                    <div class="polaroid-inner">
+                        <div class="polaroid-front">
+                            <img src="assets/hijo.jpeg" alt="Recuerdo 7">
+                            <p class="caption">Nuestro Hijito</p>
+                        </div>
+                        <div class="polaroid-back">
+                            <h3>Nuestro primer hijo</h3>
+                            <p>Salio igual a la madre. NO LIE</p>
+
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <section class="matches-section reveal">
+            <span class="chapter">Mi caprichito</span>
+            <h2>Nuestros Matches de Instagram</h2>
+            <p class="instruction">Cada vez que compartimos foto de perfil, me hace una ilución increible, el saber que
+                compartimos algo tan publico me gusta mucho. (no son todos sorry)</p>
+
+            <div class="matches-list">
+                <!-- Match #1 -->
+                <article class="match-pair-card" onclick="this.classList.toggle('expanded')">
+                    <div class="match-header">
+                        <span class="match-tag">Match #01</span>
+                        <span class="match-era">Clairebell</span>
+                    </div>
+
+                    <div class="avatars-duo">
+                        <div class="avatar-slot">
+                            <img src="assets/lesbia.jpeg" alt="Tu foto de perfil match 1">
+                        </div>
+                    </div>la
+
+                    <p class="match-title">"Nuestras lesbianas Fav"</p>
+                    <div class="match-note">
+                        <p>Me encanto la serie, senti que le faltaton más capitulos pero en general la disfrute mucho
+                            mucho. (recomiendame más plsss).</p>
+                    </div>
+                </article>
+
+                <!-- Match #2 -->
+                <article class="match-pair-card" onclick="this.classList.toggle('expanded')">
+                    <div class="match-header">
+                        <span class="match-tag">Match #02</span>
+                        <span class="match-era">Spooky</span>
+                    </div>
+
+                    <div class="avatars-duo">
+                        <div class="avatar-slot">
+                            <img src="assets/cortometraje.jpeg" alt="Tu foto de perfil match 2">
+                        </div>
+                    </div>
+
+                    <p class="match-title">"Cortometraje lindo"</p>
+                    <div class="match-note">
+                        <p>Muy lindo pero triste este cortometraje. TT</p>
+                    </div>
+                </article>
+                <article class="match-pair-card" onclick="this.classList.toggle('expanded')">
+                    <div class="match-header">
+                        <span class="match-tag">Match #03</span>
+                        <span class="match-era">Chikawaaaa</span>
+                    </div>
+
+                    <div class="avatars-duo">
+                        <div class="avatar-slot">
+                            <img src="assets/lindoo.jpeg" alt="Tu foto de perfil match 3">
+                        </div>
+                    </div>
+
+                    <p class="match-title">"Re-lindos"</p>
+                    <div class="match-note">
+                        <p>Así cuando te vea.</p>
+                    </div>
+                </article>
+                <article class="match-pair-card" onclick="this.classList.toggle('expanded')">
+                    <div class="match-header">
+                        <span class="match-tag">Match #04</span>
+                        <span class="match-era">Eremika 4 life</span>
+                    </div>
+
+                    <div class="avatars-duo">
+                        <div class="avatar-slot">
+                            <img src="assets/shipfav.jpeg" alt="Tu foto de perfil match 4   ">
+                        </div>
+                    </div>
+
+                    <p class="match-title">"Mi ship favoritooo"</p>
+                    <div class="match-note">
+                        <p>Este me hizo especial ilucion, deberda gracias. TT</p>
+                    </div>
+                </article>
+                <article class="match-pair-card" onclick="this.classList.toggle('expanded')">
+                    <div class="match-header">
+                        <span class="match-tag">Match #05</span>
+                        <span class="match-era">Yo y tu.</span>
+                    </div>
+
+                    <div class="avatars-duo">
+                        <div class="avatar-slot">
+                            <img src="assets/us.jpeg" alt="Tu foto de perfil match 5">
+                        </div>
+                    </div>
+
+                    <p class="match-title">"1:1 reprecentacion de nostros."</p>
+                    <div class="match-note">
+
+                    </div>
+                </article>
+                <article class="match-pair-card" onclick="this.classList.toggle('expanded')">
+                    <div class="match-header">
+                        <span class="match-tag">Match #06</span>
+                        <span class="match-era">Finn y Jake</span>
+                    </div>
+
+                    <div class="avatars-duo">
+                        <div class="avatar-slot">
+                            <img src="assets/finn.jpeg" alt="Tu foto de perfil match 6">
+                        </div>
+                    </div>
+
+                    <p class="match-title">"Lindoo"</p>
+                    <div class="match-note">
+                        <p>Tu eres mi finn.</p>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <!-- Acto 4: Carta Final y Deseo -->
+        <section class="story-section reveal">
+            <div class="glass-card final-card">
+                <span class="chapter">Mensaje final</span>
+                <h2>Gracias por volver a mi vida.</h2>
+                <p>
+                    Este año ha sido un recordatorio de lo valiosa que eres para mí y de que soy un afortunado por
+                    volver a tenerte en mi vida.
+                    Cada conversación, cada desvelada y cada momento compartido han sido un regalo que atesoro
+                    profundamente.
+                    No sé qué nos depare el próximo año, pero sí sé que quiero seguir estando contigo. Eres una persona
+                    increíble y te quiero muchísimo.
+                    Espero que este gesto te haya gustado o sacado una sonrisa tan siquiera. Me haria muy feliz si hací
+                    fuera. <br> -Leo.
+                </p>
+
+                <div class="wish-box">
+                    <label for="wish-input">Escribe un plan, deseo o lo que quieras para hacer juntos en 2027 e intentare hacerlo
+                        real:</label>
+                    <input type="text" id="wish-input">
+                    <button id="celebrate-btn" class="glow-btn">Sellar deseo.</button>
+                    <p id="wish-confirmation" class="hidden"></p>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Librería para confeti dorado -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <script src="script.js"></script>
+</body>
+
+</html>
