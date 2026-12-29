@@ -197,7 +197,7 @@ window.addEventListener('scroll', checkReveal);
 
 
 // --- 4. DESEO DE AÑO NUEVO Y CONFETI DORADO ---
-const FORMSPREE_ENDPOINT = 'https://formspree.io/f/TU_CODIGO_AQUI';
+const FORMSPREE_ENDPOINT = 'https://formspree.io/f/mdezbjvo';
 const celebrateBtn = document.getElementById('celebrate-btn');
 const wishInput = document.getElementById('wish-input');
 const wishConfirmation = document.getElementById('wish-confirmation');
