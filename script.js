@@ -197,50 +197,57 @@ window.addEventListener('scroll', checkReveal);
 
 
 // --- 4. DESEO DE AÑO NUEVO Y CONFETI DORADO ---
-const FORMSPREE_ENDPOINT = 'https://formspree.io/f/mdezbjvo';
+const FORMSPREE_ENDPOINT = 'https://formspree.io/f/TU_CODIGO_AQUI';
+const celebrateBtn = document.getElementById('celebrate-btn');
+const wishInput = document.getElementById('wish-input');
+const wishConfirmation = document.getElementById('wish-confirmation');
 
-celebrateBtn.addEventListener('click', async () => {
-    const wish = wishInput.value.trim();
+if (celebrateBtn && wishInput && wishConfirmation) {
+    celebrateBtn.addEventListener('click', async () => {
+        const wish = wishInput.value.trim();
 
-    if (typeof confetti === 'function') {
-        confetti({
-            particleCount: 100,
-            spread: 70,
-            origin: { y: 0.6 },
-            colors: ['#f5d076', '#ffffff', '#ffd700']
-        });
-    }
+        if (typeof confetti === 'function') {
+            confetti({
+                particleCount: 100,
+                spread: 70,
+                origin: { y: 0.6 },
+                colors: ['#f5d076', '#ffffff', '#ffd700']
+            });
+        }
 
-    wishConfirmation.classList.remove('hidden');
+        wishConfirmation.classList.remove('hidden');
 
-    if (!wish) {
-        wishConfirmation.textContent = '✨ ¡Feliz Año Nuevo! Por muchos más momentos juntos en 2027.';
-        return;
-    }
+        if (!wish) {
+            wishConfirmation.textContent = '✨ ¡Feliz Año Nuevo! Por muchos más momentos juntos en 2027.';
+            return;
+        }
 
-    wishConfirmation.textContent = 'Enviando deseo a las estrellas...';
-    celebrateBtn.disabled = true;
+        wishConfirmation.textContent = 'Enviando deseo a las estrellas...';
+        celebrateBtn.disabled = true;
 
-    try {
-        const res = await fetch(FORMSPREE_ENDPOINT, {
-            method: 'POST',
-            headers: {
-                'Content-Type': 'application/json',
-                'Accept': 'application/json'
-            },
-            body: JSON.stringify({
-                deseo_2027: wish,
-                fecha: new Date().toISOString()
-            })
-        });
+        try {
+            const formData = new FormData();
+            formData.append('deseo_2027', wish);
+            formData.append('fecha', new Date().toISOString());
 
-        if (!res.ok) throw new Error('Error en el envío');
+            const res = await fetch(FORMSPREE_ENDPOINT, {
+                method: 'POST',
+                headers: { 'Accept': 'application/json' },
+                body: formData
+            });
 
-        wishConfirmation.textContent = `✨ Guardado en las estrellas: "${wish}". Ya me llegó tu deseo para 2027.`;
-        wishInput.value = '';
-    } catch (err) {
-        wishConfirmation.textContent = `✨ Guardado aquí: "${wish}". (No se pudo enviar al correo; tómale captura y mándamelo).`;
-    } finally {
-        celebrateBtn.disabled = false;
-    }
-});
+            const data = await res.json().catch(() => ({}));
+            if (!res.ok) {
+                throw new Error(data.error || `HTTP ${res.status}`);
+            }
+
+            wishConfirmation.textContent = `✨ Guardado en las estrellas: "${wish}". Ya me llegó tu deseo para 2027.`;
+            wishInput.value = '';
+        } catch (err) {
+            console.error('Error Formspree:', err);
+            wishConfirmation.textContent = `✨ Guardado aquí: "${wish}". (Revisa la consola o tómale captura y mándamelo).`;
+        } finally {
+            celebrateBtn.disabled = false;
+        }
+    });
+}
